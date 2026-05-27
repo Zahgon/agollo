@@ -24,14 +24,8 @@ type RoundRobin struct {
 
 // Load 负载均衡
 func (r *RoundRobin) Load(servers map[string]*config.ServerInfo) *config.ServerInfo {
-	var returnServer *config.ServerInfo
-	for _, server := range servers {
-		// if some node has down then select next node
-		if server.IsDown {
-			continue
-		}
-		returnServer = server
-		break
-	}
-	return returnServer
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// if some node has down then select next node

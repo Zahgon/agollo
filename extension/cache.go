@@ -22,10 +22,9 @@ var (
 
 // GetCacheFactory 获取CacheFactory
 func GetCacheFactory() agcache.CacheFactory {
-	return globalCacheFactory
+	_ = "STUB: not implemented"
+	return *new(agcache.CacheFactory)
 }
 
 // SetCacheFactory 替换CacheFactory
-func SetCacheFactory(cacheFactory agcache.CacheFactory) {
-	globalCacheFactory = cacheFactory
-}
+func SetCacheFactory(cacheFactory agcache.CacheFactory) { _ = "STUB: not implemented"; return }

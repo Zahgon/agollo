@@ -15,13 +15,9 @@
 package env
 
 import (
-	"encoding/json"
-	"os"
 	"sync"
 
 	"github.com/apolloconfig/agollo/v5/env/config"
-	jsonConfig "github.com/apolloconfig/agollo/v5/env/config/json"
-	"github.com/apolloconfig/agollo/v5/utils"
 )
 
 const (
@@ -39,55 +35,26 @@ var (
 
 // InitFileConfig 使用文件初始化配置
 func InitFileConfig() *config.AppConfig {
+	_ = "STUB: not implemented"
 	// default use application.properties
-	if initConfig, err := InitConfig(nil); err == nil {
-		return initConfig
-	}
 	return nil
 }
 
 // InitConfig 使用指定配置初始化配置
 func InitConfig(loadAppConfig func() (*config.AppConfig, error)) (*config.AppConfig, error) {
+	_ = "STUB: not implemented"
 	//init config file
-	return getLoadAppConfig(loadAppConfig)
+	return nil, nil
 }
 
 // set load app config's function
 func getLoadAppConfig(loadAppConfig func() (*config.AppConfig, error)) (*config.AppConfig, error) {
-	if loadAppConfig != nil {
-		return loadAppConfig()
-	}
-	configPath := os.Getenv(appConfigFilePath)
-	if configPath == "" {
-		configPath = appConfigFile
-	}
-	c, e := GetConfigFileExecutor().Load(configPath, Unmarshal)
-	if c == nil {
-		return nil, e
-	}
-
-	return c.(*config.AppConfig), e
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // GetConfigFileExecutor 获取文件执行器
-func GetConfigFileExecutor() config.File {
-	executeConfigFileOnce.Do(func() {
-		configFileExecutor = &jsonConfig.ConfigFile{}
-	})
-	return configFileExecutor
-}
+func GetConfigFileExecutor() config.File { _ = "STUB: not implemented"; return *new(config.File) }
 
 // Unmarshal 反序列化
-func Unmarshal(b []byte) (interface{}, error) {
-	appConfig := &config.AppConfig{
-		Cluster:        defaultCluster,
-		NamespaceName:  defaultNamespace,
-		IsBackupConfig: true,
-	}
-	err := json.Unmarshal(b, appConfig)
-	if utils.IsNotNil(err) {
-		return nil, err
-	}
-	appConfig.Init()
-	return appConfig, nil
-}
+func Unmarshal(b []byte) (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }

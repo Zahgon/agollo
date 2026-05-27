@@ -15,15 +15,10 @@
 package serverlist
 
 import (
-	"encoding/json"
 	"sync"
 	"time"
 
-	"github.com/apolloconfig/agollo/v5/component"
-	"github.com/apolloconfig/agollo/v5/component/log"
-	"github.com/apolloconfig/agollo/v5/env"
 	"github.com/apolloconfig/agollo/v5/env/config"
-	"github.com/apolloconfig/agollo/v5/env/server"
 	"github.com/apolloconfig/agollo/v5/protocol/http"
 )
 
@@ -38,15 +33,11 @@ func init() {
 
 // InitSyncServerIPList 初始化同步服务器信息列表
 // Deprecated 该方式启动的SyncServerIPListComponent无法关闭，强烈建议使用NewSyncServerIPListComponent
-func InitSyncServerIPList(appConfig func() config.AppConfig) {
-	go component.StartRefreshConfig(&SyncServerIPListComponent{appConfig: appConfig})
-}
+func InitSyncServerIPList(appConfig func() config.AppConfig) { _ = "STUB: not implemented"; return }
 
 func NewSyncServerIPListComponent(appConfig func() config.AppConfig) *SyncServerIPListComponent {
-	return &SyncServerIPListComponent{
-		appConfig: appConfig,
-		stopCh:    make(chan struct{}),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SyncServerIPListComponent set timer for update ip list
@@ -59,42 +50,13 @@ type SyncServerIPListComponent struct {
 }
 
 // Start 启动同步服务器列表
-func (s *SyncServerIPListComponent) Start() {
-	stopCh := s.ensureStopCh()
-	SyncServerIPList(s.appConfig)
-	log.Debug("syncServerIpListComponent started")
+func (s *SyncServerIPListComponent) Start() { _ = "STUB: not implemented"; return }
 
-	t2 := time.NewTimer(refreshIPListInterval)
-	defer t2.Stop()
-	for {
-		select {
-		case <-stopCh:
-			log.Debug("syncServerIpListComponent stopped")
-			return
-		case <-t2.C:
-			SyncServerIPList(s.appConfig)
-			t2.Reset(refreshIPListInterval)
-		}
-	}
-}
-
-func (s *SyncServerIPListComponent) Stop() {
-	s.stopOnce.Do(func() {
-		s.stopMu.Lock()
-		defer s.stopMu.Unlock()
-		if s.stopCh != nil {
-			close(s.stopCh)
-		}
-	})
-}
+func (s *SyncServerIPListComponent) Stop() { _ = "STUB: not implemented"; return }
 
 func (s *SyncServerIPListComponent) ensureStopCh() chan struct{} {
-	s.stopMu.Lock()
-	defer s.stopMu.Unlock()
-	if s.stopCh == nil {
-		s.stopCh = make(chan struct{})
-	}
-	return s.stopCh
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SyncServerIPList sync ip list from server
@@ -102,56 +64,12 @@ func (s *SyncServerIPListComponent) ensureStopCh() chan struct{} {
 // 1.update agcache
 // 2.store in disk
 func SyncServerIPList(appConfigFunc func() config.AppConfig) (map[string]*config.ServerInfo, error) {
-	if appConfigFunc == nil {
-		panic("can not find apollo config!please confirm!")
-	}
-
-	appConfig := appConfigFunc()
-	c := &env.ConnectConfig{
-		AppID:  appConfig.AppID,
-		Secret: appConfig.Secret,
-	}
-	if appConfig.SyncServerTimeout > 0 {
-		c.Timeout = time.Duration(appConfig.SyncServerTimeout) * time.Second
-	}
-	serverMap, err := http.Request(appConfig.GetServicesConfigURL(), c, &http.CallBack{
-		SuccessCallBack: SyncServerIPListSuccessCallBack,
-		AppConfigFunc:   appConfigFunc,
-	})
-	if serverMap == nil {
-		return nil, err
-	}
-
-	m := serverMap.(map[string]*config.ServerInfo)
-	server.SetServers(appConfig.GetHost(), m)
-	return m, err
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // SyncServerIPListSuccessCallBack 同步服务器列表成功后的回调
 func SyncServerIPListSuccessCallBack(responseBody []byte, callback http.CallBack) (o interface{}, err error) {
-	log.Debug("get all server info:", string(responseBody))
-
-	tmpServerInfo := make([]*config.ServerInfo, 0)
-
-	err = json.Unmarshal(responseBody, &tmpServerInfo)
-
-	if err != nil {
-		log.Errorf("Unmarshal json Fail, error: %v", err)
-		return
-	}
-
-	if len(tmpServerInfo) == 0 {
-		log.Info("get no real server!")
-		return
-	}
-
-	m := make(map[string]*config.ServerInfo)
-	for _, server := range tmpServerInfo {
-		if server == nil {
-			continue
-		}
-		m[server.HomepageURL] = server
-	}
-	o = m
-	return
+	_ = "STUB: not implemented"
+	return nil, nil
 }

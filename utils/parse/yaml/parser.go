@@ -15,11 +15,7 @@
 package yaml
 
 import (
-	"bytes"
-
 	"github.com/spf13/viper"
-
-	"github.com/apolloconfig/agollo/v5/utils"
 )
 
 var vp = viper.New()
@@ -34,32 +30,10 @@ type Parser struct {
 
 // Parse 内存内容=>yml文件转换器
 func (d *Parser) Parse(configContent interface{}) (map[string]interface{}, error) {
-	content, ok := configContent.(string)
-	if !ok {
-		return nil, nil
-	}
-	if utils.Empty == content {
-		return nil, nil
-	}
-
-	buffer := bytes.NewBufferString(content)
-	// 使用viper解析
-	err := vp.ReadConfig(buffer)
-	if err != nil {
-		return nil, err
-	}
-
-	return convertToMap(vp), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func convertToMap(vp *viper.Viper) map[string]interface{} {
-	if vp == nil {
-		return nil
-	}
+// 使用viper解析
 
-	m := make(map[string]interface{})
-	for _, key := range vp.AllKeys() {
-		m[key] = vp.Get(key)
-	}
-	return m
-}
+func convertToMap(vp *viper.Viper) map[string]interface{} { _ = "STUB: not implemented"; return nil }

@@ -23,10 +23,12 @@ var formatParser = make(map[constant.ConfigFileFormat]parse.ContentParser, 0)
 
 // AddFormatParser 设置 formatParser
 func AddFormatParser(key constant.ConfigFileFormat, contentParser parse.ContentParser) {
-	formatParser[key] = contentParser
+	_ = "STUB: not implemented"
+	return
 }
 
 // GetFormatParser 获取 formatParser
 func GetFormatParser(key constant.ConfigFileFormat) parse.ContentParser {
-	return formatParser[key]
+	_ = "STUB: not implemented"
+	return *new(parse.ContentParser)
 }

@@ -15,9 +15,7 @@
 package memory
 
 import (
-	"errors"
 	"sync"
-	"sync/atomic"
 
 	"github.com/apolloconfig/agollo/v5/agcache"
 )
@@ -30,43 +28,31 @@ type DefaultCache struct {
 
 // Set 获取缓存
 func (d *DefaultCache) Set(key string, value interface{}, expireSeconds int) (err error) {
-	d.defaultCache.Store(key, value)
-	atomic.AddInt64(&d.count, int64(1))
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // EntryCount 获取实体数量
-func (d *DefaultCache) EntryCount() (entryCount int64) {
-	c := atomic.LoadInt64(&d.count)
-	return c
-}
+func (d *DefaultCache) EntryCount() (entryCount int64) { _ = "STUB: not implemented"; return 0 }
 
 // Get 获取缓存
 func (d *DefaultCache) Get(key string) (value interface{}, err error) {
-	v, ok := d.defaultCache.Load(key)
-	if !ok {
-		return nil, errors.New("load default cache fail")
-	}
-	return v, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Range 遍历缓存
 func (d *DefaultCache) Range(f func(key, value interface{}) bool) {
-	d.defaultCache.Range(f)
+	_ = "STUB: not implemented"
+	return
+
+	// Del 删除缓存
 }
 
-// Del 删除缓存
-func (d *DefaultCache) Del(key string) (affected bool) {
-	d.defaultCache.Delete(key)
-	atomic.AddInt64(&d.count, int64(-1))
-	return true
-}
+func (d *DefaultCache) Del(key string) (affected bool) { _ = "STUB: not implemented"; return false }
 
 // Clear 清除所有缓存
-func (d *DefaultCache) Clear() {
-	d.defaultCache = sync.Map{}
-	atomic.StoreInt64(&d.count, int64(0))
-}
+func (d *DefaultCache) Clear() { _ = "STUB: not implemented"; return }
 
 // DefaultCacheFactory 构造默认缓存组件工厂类
 type DefaultCacheFactory struct {
@@ -74,5 +60,6 @@ type DefaultCacheFactory struct {
 
 // Create 创建默认缓存组件
 func (d *DefaultCacheFactory) Create() agcache.CacheInterface {
-	return &DefaultCache{}
+	_ = "STUB: not implemented"
+	return *new(agcache.CacheInterface)
 }

@@ -19,41 +19,20 @@ import (
 	"github.com/apolloconfig/agollo/v5/cluster"
 	"github.com/apolloconfig/agollo/v5/component/log"
 	"github.com/apolloconfig/agollo/v5/env/file"
-	"github.com/apolloconfig/agollo/v5/extension"
 	"github.com/apolloconfig/agollo/v5/protocol/auth"
 )
 
 // SetSignature 设置自定义 http 授权控件
-func SetSignature(auth auth.HTTPAuth) {
-	if auth != nil {
-		extension.SetHTTPAuth(auth)
-	}
-}
+func SetSignature(auth auth.HTTPAuth) { _ = "STUB: not implemented"; return }
 
 // SetBackupFileHandler 设置自定义备份文件处理组件
-func SetBackupFileHandler(file file.FileHandler) {
-	if file != nil {
-		extension.SetFileHandler(file)
-	}
-}
+func SetBackupFileHandler(file file.FileHandler) { _ = "STUB: not implemented"; return }
 
 // SetLoadBalance 设置自定义负载均衡组件
-func SetLoadBalance(loadBalance cluster.LoadBalance) {
-	if loadBalance != nil {
-		extension.SetLoadBalance(loadBalance)
-	}
-}
+func SetLoadBalance(loadBalance cluster.LoadBalance) { _ = "STUB: not implemented"; return }
 
 // SetLogger 设置自定义logger组件
-func SetLogger(loggerInterface log.LoggerInterface) {
-	if loggerInterface != nil {
-		log.InitLogger(loggerInterface)
-	}
-}
+func SetLogger(loggerInterface log.LoggerInterface) { _ = "STUB: not implemented"; return }
 
 // SetCache 设置自定义cache组件
-func SetCache(cacheFactory agcache.CacheFactory) {
-	if cacheFactory != nil {
-		extension.SetCacheFactory(cacheFactory)
-	}
-}
+func SetCache(cacheFactory agcache.CacheFactory) { _ = "STUB: not implemented"; return }

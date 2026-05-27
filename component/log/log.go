@@ -23,10 +23,12 @@ func init() {
 
 // InitLogger 初始化logger对象
 func InitLogger(ILogger LoggerInterface) {
-	Logger = ILogger
+	_ = "STUB: not implemented"
+
+	// LoggerInterface 日志接口
+	return
 }
 
-// LoggerInterface 日志接口
 type LoggerInterface interface {
 	Debugf(format string, params ...interface{})
 
@@ -46,81 +48,97 @@ type LoggerInterface interface {
 }
 
 // Debugf debug 格式化
-func Debugf(format string, params ...interface{}) {
-	Logger.Debugf(format, params...)
-}
+func Debugf(format string, params ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Infof 打印info
-func Infof(format string, params ...interface{}) {
-	Logger.Infof(format, params...)
-}
+func Infof(format string, params ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Warnf warn格式化
-func Warnf(format string, params ...interface{}) {
-	Logger.Warnf(format, params...)
-}
+func Warnf(format string, params ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Errorf error格式化
-func Errorf(format string, params ...interface{}) {
-	Logger.Errorf(format, params...)
-}
+func Errorf(format string, params ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Debug 打印debug
 func Debug(v ...interface{}) {
-	Logger.Debug(v...)
+	_ = "STUB: not implemented"
+
+	// Info 打印Info
+	return
 }
 
-// Info 打印Info
 func Info(v ...interface{}) {
-	Logger.Info(v...)
+	_ = "STUB: not implemented"
+
+	// Warn 打印Warn
+	return
 }
 
-// Warn 打印Warn
 func Warn(v ...interface{}) {
-	Logger.Warn(v...)
+	_ = "STUB: not implemented"
+
+	// Error 打印Error
+	return
 }
 
-// Error 打印Error
 func Error(v ...interface{}) {
-	Logger.Error(v...)
+	_ = "STUB: not implemented"
+
+	// DefaultLogger 默认日志实现
+	return
 }
 
-// DefaultLogger 默认日志实现
 type DefaultLogger struct {
 }
 
 // Debugf debug 格式化
 func (d *DefaultLogger) Debugf(format string, params ...interface{}) {
+	_ = "STUB: not implemented"
 
+	// Infof 打印info
+	return
 }
 
-// Infof 打印info
 func (d *DefaultLogger) Infof(format string, params ...interface{}) {
+	_ = "STUB: not implemented"
 
+	// Warnf warn格式化
+	return
 }
 
-// Warnf warn格式化
 func (d *DefaultLogger) Warnf(format string, params ...interface{}) {
+	_ = "STUB: not implemented"
+
+	// Errorf error格式化
+	return
 }
 
-// Errorf error格式化
 func (d *DefaultLogger) Errorf(format string, params ...interface{}) {
+	_ = "STUB: not implemented"
+
+	// Debug 打印debug
+	return
 }
 
-// Debug 打印debug
 func (d *DefaultLogger) Debug(v ...interface{}) {
+	_ = "STUB: not implemented"
 
+	// Info 打印Info
+	return
 }
 
-// Info 打印Info
 func (d *DefaultLogger) Info(v ...interface{}) {
+	_ = "STUB: not implemented"
 
+	// Warn 打印Warn
+	return
 }
 
-// Warn 打印Warn
 func (d *DefaultLogger) Warn(v ...interface{}) {
+	_ = "STUB: not implemented"
+
+	// Error 打印Error
+	return
 }
 
-// Error 打印Error
-func (d *DefaultLogger) Error(v ...interface{}) {
-}
+func (d *DefaultLogger) Error(v ...interface{}) { _ = "STUB: not implemented"; return }

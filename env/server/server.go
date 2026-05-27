@@ -15,9 +15,7 @@
 package server
 
 import (
-	"strings"
 	"sync"
-	"time"
 
 	"github.com/apolloconfig/agollo/v5/env/config"
 )
@@ -42,98 +40,29 @@ type Info struct {
 
 // GetServersLen 获取服务器数组
 func GetServers(configIp string) map[string]*config.ServerInfo {
-	serverLock.Lock()
-	defer serverLock.Unlock()
-	if ipMap[configIp] == nil {
-		return nil
-	}
-	return ipMap[configIp].serverMap
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetServersLen 获取服务器数组长度
-func GetServersLen(configIp string) int {
-	serverLock.Lock()
-	defer serverLock.Unlock()
-	s := ipMap[configIp]
-	if s == nil || len(s.serverMap) == 0 {
-		return 0
-	}
-	return len(s.serverMap)
-}
+func GetServersLen(configIp string) int { _ = "STUB: not implemented"; return 0 }
 
 func SetServers(configIp string, serverMap map[string]*config.ServerInfo) {
-	serverLock.Lock()
-	defer serverLock.Unlock()
-	ipMap[configIp] = &Info{
-		serverMap: serverMap,
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetDownNode 设置失效节点
-func SetDownNode(configService string, serverHost string) {
-	serverLock.Lock()
-	defer serverLock.Unlock()
-	s := ipMap[configService]
-	if serverHost == "" {
-		return
-	}
+func SetDownNode(configService string, serverHost string) { _ = "STUB: not implemented"; return }
 
-	if s == nil || len(s.serverMap) == 0 {
-		// init server map
-		ipMap[configService] = &Info{
-			serverMap: map[string]*config.ServerInfo{
-				serverHost: {
-					HomepageURL: serverHost,
-				},
-			},
-		}
-		s = ipMap[configService]
-	}
+// init server map
 
-	if serverHost == configService {
-		s.nextTryConnTime = time.Now().Unix() + nextTryConnectPeriod
-	}
-
-	for k, server := range s.serverMap {
-		// if some node has down then select next node
-		if strings.Contains(k, serverHost) {
-			server.IsDown = true
-		}
-	}
-}
+// if some node has down then select next node
 
 // IsConnectDirectly is connect by ip directly
 // false : yes
 // true : no
-func IsConnectDirectly(configIp string) bool {
-	serverLock.Lock()
-	defer serverLock.Unlock()
-	s := ipMap[configIp]
-	if s == nil || len(s.serverMap) == 0 {
-		return false
-	}
-	if s.nextTryConnTime >= 0 && s.nextTryConnTime > time.Now().Unix() {
-		return true
-	}
-
-	return false
-}
+func IsConnectDirectly(configIp string) bool { _ = "STUB: not implemented"; return false }
 
 // SetNextTryConnTime if this connect is fail will set this time
-func SetNextTryConnTime(configIp string, nextPeriod int64) {
-	serverLock.Lock()
-	defer serverLock.Unlock()
-	s := ipMap[configIp]
-	if s == nil || len(s.serverMap) == 0 {
-		s = &Info{
-			serverMap:       nil,
-			nextTryConnTime: 0,
-		}
-		ipMap[configIp] = s
-	}
-	tmp := nextPeriod
-	if tmp == 0 {
-		tmp = nextTryConnectPeriod
-	}
-	s.nextTryConnTime = time.Now().Unix() + tmp
-}
+func SetNextTryConnTime(configIp string, nextPeriod int64) { _ = "STUB: not implemented"; return }

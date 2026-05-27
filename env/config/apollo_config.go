@@ -16,8 +16,6 @@ package config
 
 import (
 	"sync"
-
-	"github.com/apolloconfig/agollo/v5/utils"
 )
 
 // CurrentApolloConfig 当前 apollo 返回的配置信息
@@ -27,38 +25,24 @@ type CurrentApolloConfig struct {
 }
 
 // CreateCurrentApolloConfig nolint
-func CreateCurrentApolloConfig() *CurrentApolloConfig {
-	return &CurrentApolloConfig{
-		configs: make(map[string]*ApolloConnConfig, 1),
-	}
-}
+func CreateCurrentApolloConfig() *CurrentApolloConfig { _ = "STUB: not implemented"; return nil }
 
 // SetCurrentApolloConfig 设置apollo配置
 func (c *CurrentApolloConfig) Set(namespace string, connConfig *ApolloConnConfig) {
-	c.l.Lock()
-	defer c.l.Unlock()
-
-	c.configs[namespace] = connConfig
+	_ = "STUB: not implemented"
+	return
 }
 
 // GetCurrentApolloConfig 获取Apollo链接配置
 func (c *CurrentApolloConfig) Get() map[string]*ApolloConnConfig {
-	c.l.RLock()
-	defer c.l.RUnlock()
-
-	return c.configs
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetCurrentApolloConfigReleaseKey 获取release key
 func (c *CurrentApolloConfig) GetReleaseKey(namespace string) string {
-	c.l.RLock()
-	defer c.l.RUnlock()
-	config := c.configs[namespace]
-	if config == nil {
-		return utils.Empty
-	}
-
-	return config.ReleaseKey
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // ApolloConnConfig apollo链接配置
@@ -78,7 +62,6 @@ type ApolloConfig struct {
 
 // Init 初始化
 func (a *ApolloConfig) Init(appID string, cluster string, namespace string) {
-	a.AppID = appID
-	a.Cluster = cluster
-	a.NamespaceName = namespace
+	_ = "STUB: not implemented"
+	return
 }

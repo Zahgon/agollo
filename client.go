@@ -16,25 +16,18 @@ package agollo
 
 import (
 	"container/list"
-	"errors"
-	"strings"
 
 	"github.com/apolloconfig/agollo/v5/agcache"
 	"github.com/apolloconfig/agollo/v5/agcache/memory"
 	"github.com/apolloconfig/agollo/v5/cluster/roundrobin"
 	"github.com/apolloconfig/agollo/v5/component"
-	"github.com/apolloconfig/agollo/v5/component/log"
-	"github.com/apolloconfig/agollo/v5/component/notify"
 	"github.com/apolloconfig/agollo/v5/component/remote"
-	"github.com/apolloconfig/agollo/v5/component/serverlist"
 	"github.com/apolloconfig/agollo/v5/constant"
-	"github.com/apolloconfig/agollo/v5/env"
 	"github.com/apolloconfig/agollo/v5/env/config"
 	jsonFile "github.com/apolloconfig/agollo/v5/env/file/json"
 	"github.com/apolloconfig/agollo/v5/extension"
 	"github.com/apolloconfig/agollo/v5/protocol/auth/sign"
 	"github.com/apolloconfig/agollo/v5/storage"
-	"github.com/apolloconfig/agollo/v5/utils"
 	"github.com/apolloconfig/agollo/v5/utils/parse/normal"
 	"github.com/apolloconfig/agollo/v5/utils/parse/properties"
 	"github.com/apolloconfig/agollo/v5/utils/parse/yaml"
@@ -88,211 +81,136 @@ type internalClient struct {
 }
 
 func (c *internalClient) getAppConfig() config.AppConfig {
-	return *c.appConfig
+	_ = "STUB: not implemented"
+	return *new(config.AppConfig)
 }
 
-func create() *internalClient {
-	appConfig := env.InitFileConfig()
-	return &internalClient{
-		appConfig: appConfig,
-	}
-}
+func create() *internalClient { _ = "STUB: not implemented"; return nil }
 
 // Start 根据默认文件启动
-func Start() (Client, error) {
-	return StartWithConfig(nil)
-}
+func Start() (Client, error) { _ = "STUB: not implemented"; return *new(Client), nil }
 
 // StartWithConfig 根据配置启动
 func StartWithConfig(loadAppConfig func() (*config.AppConfig, error)) (Client, error) {
+	_ = "STUB: not implemented"
 	// 有了配置之后才能进行初始化
-	appConfig, err := env.InitConfig(loadAppConfig)
-	if err != nil {
-		return nil, err
-	}
-
-	c := create()
-	if appConfig != nil {
-		c.appConfig = appConfig
-	}
-
-	c.cache = storage.CreateNamespaceConfig(appConfig.NamespaceName)
-	appConfig.Init()
-	// start ipList component
-	serverIPListComponent := serverlist.NewSyncServerIPListComponent(c.getAppConfig)
-	go component.StartRefreshConfig(serverIPListComponent)
-	c.appendComponent(serverIPListComponent)
-
-	//first sync
-	configs := syncApolloConfig.Sync(c.getAppConfig)
-	if len(configs) == 0 && appConfig != nil && appConfig.MustStart {
-		return nil, errors.New("start failed cause no config was read")
-	}
-
-	for _, apolloConfig := range configs {
-		c.cache.UpdateApolloConfig(apolloConfig, c.getAppConfig)
-	}
-
-	log.Debug("init notifySyncConfigServices finished")
-
-	//start long poll sync config
-	configComponent := notify.NewConfigComponent(c.getAppConfig, c.cache)
-	go component.StartRefreshConfig(configComponent)
-	c.appendComponent(configComponent)
-
-	log.Info("agollo start finished ! ")
-
-	return c, nil
+	return *new(Client), nil
 }
+
+// start ipList component
+
+//first sync
+
+//start long poll sync config
 
 // GetConfig 根据namespace获取apollo配置
 func (c *internalClient) GetConfig(namespace string) *storage.Config {
-	return c.GetConfigAndInit(namespace)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetConfigAndInit 根据namespace获取apollo配置
 func (c *internalClient) GetConfigAndInit(namespace string) *storage.Config {
-	if namespace == "" {
-		return nil
-	}
-
-	cfg := c.cache.GetConfig(namespace)
-
-	if cfg == nil {
-		//sync config
-		apolloConfig, _ := syncApolloConfig.SyncWithNamespace(namespace, c.getAppConfig)
-		if apolloConfig != nil {
-			c.SyncAndUpdate(namespace, apolloConfig)
-		}
-	}
-
-	cfg = c.cache.GetConfig(namespace)
-
-	return cfg
+	_ = "STUB: not implemented"
+	return nil
 }
+
+//sync config
 
 func (c *internalClient) SyncAndUpdate(namespace string, apolloConfig *config.ApolloConfig) {
+	_ = "STUB: not implemented"
 	// update appConfig only if namespace does not exist yet
-	namespaces := strings.Split(c.appConfig.NamespaceName, ",")
-	exists := false
-	for _, n := range namespaces {
-		if n == namespace {
-			exists = true
-			break
-		}
-	}
-	if !exists {
-		c.appConfig.NamespaceName += "," + namespace
-	}
-
-	// update notification
-	c.appConfig.GetNotificationsMap().UpdateNotify(namespace, 0)
-
-	// update cache
-	c.cache.UpdateApolloConfig(apolloConfig, c.getAppConfig)
+	return
 }
+
+// update notification
+
+// update cache
 
 // GetConfigCache 根据namespace获取apollo配置的缓存
 func (c *internalClient) GetConfigCache(namespace string) agcache.CacheInterface {
-	config := c.GetConfigAndInit(namespace)
-	if config == nil {
-		return nil
-	}
-
-	return config.GetCache()
+	_ = "STUB: not implemented"
+	return *new(agcache.CacheInterface)
 }
 
 // GetDefaultConfigCache 获取默认缓存
 func (c *internalClient) GetDefaultConfigCache() agcache.CacheInterface {
-	config := c.GetConfigAndInit(storage.GetDefaultNamespace())
-	if config != nil {
-		return config.GetCache()
-	}
-	return nil
+	_ = "STUB: not implemented"
+	return *new(agcache.CacheInterface)
 }
 
 // GetApolloConfigCache 获取默认namespace的apollo配置
 func (c *internalClient) GetApolloConfigCache() agcache.CacheInterface {
-	return c.GetDefaultConfigCache()
+	_ = "STUB: not implemented"
+	return *new(agcache.CacheInterface)
 }
 
 // GetValue 获取配置
-func (c *internalClient) GetValue(key string) string {
-	return c.GetConfig(storage.GetDefaultNamespace()).GetValue(key)
-}
+func (c *internalClient) GetValue(key string) string { _ = "STUB: not implemented"; return "" }
 
 // GetStringValue 获取string配置值
 func (c *internalClient) GetStringValue(key string, defaultValue string) string {
-	return c.GetConfig(storage.GetDefaultNamespace()).GetStringValue(key, defaultValue)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // GetIntValue 获取int配置值
 func (c *internalClient) GetIntValue(key string, defaultValue int) int {
-	return c.GetConfig(storage.GetDefaultNamespace()).GetIntValue(key, defaultValue)
+	_ = "STUB: not implemented"
+	return 0
 }
 
 // GetFloatValue 获取float配置值
 func (c *internalClient) GetFloatValue(key string, defaultValue float64) float64 {
-	return c.GetConfig(storage.GetDefaultNamespace()).GetFloatValue(key, defaultValue)
+	_ = "STUB: not implemented"
+	return 0
 }
 
 // GetBoolValue 获取bool 配置值
 func (c *internalClient) GetBoolValue(key string, defaultValue bool) bool {
-	return c.GetConfig(storage.GetDefaultNamespace()).GetBoolValue(key, defaultValue)
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetStringSliceValue 获取[]string 配置值
 func (c *internalClient) GetStringSliceValue(key string, defaultValue []string) []string {
-	return c.GetConfig(storage.GetDefaultNamespace()).GetStringSliceValue(key, separator, defaultValue)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetIntSliceValue 获取[]int 配置值
 func (c *internalClient) GetIntSliceValue(key string, defaultValue []int) []int {
-	return c.GetConfig(storage.GetDefaultNamespace()).GetIntSliceValue(key, separator, defaultValue)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *internalClient) getConfigValue(key string) interface{} {
-	cache := c.GetDefaultConfigCache()
-	if cache == nil {
-		return utils.Empty
-	}
-
-	value, err := cache.Get(key)
-	if err != nil {
-		log.Errorf("get config value fail! key:%s, error:%v", key, err)
-		return utils.Empty
-	}
-
-	return value
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *internalClient) appendComponent(comp component.Stoppable) {
-	c.components = append(c.components, comp)
+	_ = "STUB: not implemented"
+	return
 }
 
 // AddChangeListener 增加变更监控
 func (c *internalClient) AddChangeListener(listener storage.ChangeListener) {
-	c.cache.AddChangeListener(listener)
+	_ = "STUB: not implemented"
+	return
 }
 
 // RemoveChangeListener 增加变更监控
 func (c *internalClient) RemoveChangeListener(listener storage.ChangeListener) {
-	c.cache.RemoveChangeListener(listener)
+	_ = "STUB: not implemented"
+	return
 }
 
 // GetChangeListeners 获取配置修改监听器列表
-func (c *internalClient) GetChangeListeners() *list.List {
-	return c.cache.GetChangeListeners()
-}
+func (c *internalClient) GetChangeListeners() *list.List { _ = "STUB: not implemented"; return nil }
 
 // UseEventDispatch  添加为某些key分发event功能
-func (c *internalClient) UseEventDispatch() {
-	c.AddChangeListener(storage.UseEventDispatch())
-}
+func (c *internalClient) UseEventDispatch() { _ = "STUB: not implemented"; return }
 
 // Close stop components
-func (c *internalClient) Close() {
-	for _, comp := range c.components {
-		comp.Stop()
-	}
-}
+func (c *internalClient) Close() { _ = "STUB: not implemented"; return }

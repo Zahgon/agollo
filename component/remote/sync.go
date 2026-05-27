@@ -15,97 +15,38 @@
 package remote
 
 import (
-	"encoding/json"
-	"fmt"
-	"net/url"
-	"path"
-
-	"github.com/apolloconfig/agollo/v5/component/log"
-	"github.com/apolloconfig/agollo/v5/constant"
 	"github.com/apolloconfig/agollo/v5/env/config"
-	"github.com/apolloconfig/agollo/v5/extension"
 	"github.com/apolloconfig/agollo/v5/protocol/http"
-	"github.com/apolloconfig/agollo/v5/utils"
 )
 
 // CreateSyncApolloConfig 创建同步获取 Apollo 配置
-func CreateSyncApolloConfig() ApolloConfig {
-	a := &syncApolloConfig{}
-	a.remoteApollo = a
-	return a
-}
+func CreateSyncApolloConfig() ApolloConfig { _ = "STUB: not implemented"; return *new(ApolloConfig) }
 
 type syncApolloConfig struct {
 	AbsApolloConfig
 }
 
 func (*syncApolloConfig) GetNotifyURLSuffix(notifications string, config config.AppConfig) string {
+	_ = "STUB: not implemented"
 	return ""
 }
 
 func (*syncApolloConfig) GetSyncURI(config config.AppConfig, namespaceName string) string {
-	return fmt.Sprintf("configfiles/json/%s/%s/%s?&ip=%s&label=%s",
-		url.QueryEscape(config.AppID),
-		url.QueryEscape(config.Cluster),
-		url.QueryEscape(namespaceName),
-		utils.GetInternal(),
-		url.QueryEscape(config.Label))
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (*syncApolloConfig) CallBack(namespace string) http.CallBack {
-	return http.CallBack{
-		SuccessCallBack:   processJSONFiles,
-		NotModifyCallBack: touchApolloConfigCache,
-		Namespace:         namespace,
-	}
+	_ = "STUB: not implemented"
+	return *new(http.CallBack)
 }
 
 func processJSONFiles(b []byte, callback http.CallBack) (o interface{}, err error) {
-	apolloConfig := &config.ApolloConfig{}
-	apolloConfig.NamespaceName = callback.Namespace
-
-	configurations := make(map[string]interface{}, 0)
-	apolloConfig.Configurations = configurations
-	err = json.Unmarshal(b, &apolloConfig.Configurations)
-
-	if utils.IsNotNil(err) {
-		return nil, err
-	}
-
-	parser := extension.GetFormatParser(constant.ConfigFileFormat(path.Ext(apolloConfig.NamespaceName)))
-	if parser == nil {
-		parser = extension.GetFormatParser(constant.DEFAULT)
-	}
-
-	if parser == nil {
-		return apolloConfig, nil
-	}
-
-	content, ok := configurations[defaultContentKey]
-	if !ok {
-		content = string(b)
-	}
-	m, err := parser.Parse(content)
-	if err != nil {
-		log.Debugf("GetContent fail! error: %v", err)
-	}
-
-	if len(m) > 0 {
-		apolloConfig.Configurations = m
-	}
-	return apolloConfig, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (a *syncApolloConfig) Sync(appConfigFunc func() config.AppConfig) []*config.ApolloConfig {
-	appConfig := appConfigFunc()
-	configs := make([]*config.ApolloConfig, 0, 8)
-	config.SplitNamespaces(appConfig.NamespaceName, func(namespace string) {
-		apolloConfig, _ := a.SyncWithNamespace(namespace, appConfigFunc)
-		if apolloConfig != nil {
-			configs = append(configs, apolloConfig)
-			return
-		}
-		configs = append(configs, loadBackupConfig(namespace, appConfig)...)
-	})
-	return configs
+	_ = "STUB: not implemented"
+	return nil
 }

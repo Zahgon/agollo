@@ -15,11 +15,8 @@
 package json
 
 import (
-	"fmt"
-	"os"
 	"sync"
 
-	"github.com/apolloconfig/agollo/v5/component/log"
 	"github.com/apolloconfig/agollo/v5/env/config"
 	"github.com/apolloconfig/agollo/v5/env/file"
 )
@@ -35,45 +32,15 @@ type rawFileHandler struct {
 }
 
 func writeWithRaw(config *config.ApolloConfig, configDir string) error {
-	filePath := ""
-	if configDir != "" {
-		filePath = fmt.Sprintf("%s/%s", configDir, config.NamespaceName)
-	} else {
-		filePath = config.NamespaceName
-	}
-
-	file, e := os.Create(filePath)
-	if e != nil {
-		return e
-	}
-	defer file.Close()
-	if config.Configurations["content"] != nil {
-		_, e = file.WriteString(config.Configurations["content"].(string))
-		if e != nil {
-			return e
-		}
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // WriteConfigFile write config to file
 func (fileHandler *rawFileHandler) WriteConfigFile(config *config.ApolloConfig, configPath string) error {
-	err := fileHandler.createDir(configPath)
-	if err != nil {
-		return err
-	}
-
-	err = writeWithRaw(config, configPath)
-	if err != nil {
-		log.Errorf("writeWithRaw fail! error:%v", err)
-	}
-	return jsonFileConfig.Write(config, fileHandler.GetConfigFile(configPath, config.AppID, config.NamespaceName))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetRawFileHandler 获取 rawFileHandler 实例
-func GetRawFileHandler() file.FileHandler {
-	rawOnce.Do(func() {
-		raw = &rawFileHandler{}
-	})
-	return raw
-}
+func GetRawFileHandler() file.FileHandler { _ = "STUB: not implemented"; return *new(file.FileHandler) }

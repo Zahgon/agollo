@@ -58,35 +58,24 @@ type FullChangeEvent struct {
 
 // create modify config change
 func createModifyConfigChange(oldValue interface{}, newValue interface{}) *ConfigChange {
-	return &ConfigChange{
-		OldValue:   oldValue,
-		NewValue:   newValue,
-		ChangeType: MODIFIED,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // create add config change
 func createAddConfigChange(newValue interface{}) *ConfigChange {
-	return &ConfigChange{
-		NewValue:   newValue,
-		ChangeType: ADDED,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // create delete config change
 func createDeletedConfigChange(oldValue interface{}) *ConfigChange {
-	return &ConfigChange{
-		OldValue:   oldValue,
-		ChangeType: DELETED,
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // base on changeList create Change event
 func createConfigChangeEvent(changes map[string]*ConfigChange, nameSpace string, notificationID int64) *ChangeEvent {
-	c := &ChangeEvent{
-		Changes: changes,
-	}
-	c.Namespace = nameSpace
-	c.NotificationID = notificationID
-	return c
+	_ = "STUB: not implemented"
+	return nil
 }

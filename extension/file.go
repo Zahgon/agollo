@@ -19,11 +19,7 @@ import "github.com/apolloconfig/agollo/v5/env/file"
 var fileHandler file.FileHandler
 
 // SetFileHandler 设置备份文件处理
-func SetFileHandler(inFile file.FileHandler) {
-	fileHandler = inFile
-}
+func SetFileHandler(inFile file.FileHandler) { _ = "STUB: not implemented"; return }
 
 // GetFileHandler 获取备份文件处理
-func GetFileHandler() file.FileHandler {
-	return fileHandler
-}
+func GetFileHandler() file.FileHandler { _ = "STUB: not implemented"; return *new(file.FileHandler) }

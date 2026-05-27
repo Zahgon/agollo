@@ -20,5 +20,6 @@ type Parser struct {
 
 // Parse 内存内容=>properties文件转换器
 func (d *Parser) Parse(configContent interface{}) (map[string]interface{}, error) {
+	_ = "STUB: not implemented"
 	return nil, nil
 }

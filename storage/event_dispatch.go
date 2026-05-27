@@ -16,10 +16,6 @@ package storage
 
 import (
 	"errors"
-	"fmt"
-	"regexp"
-
-	"github.com/apolloconfig/agollo/v5/component/log"
 )
 
 const (
@@ -49,117 +45,36 @@ type Dispatcher struct {
 }
 
 // UseEventDispatch 用于开启事件分发功能
-func UseEventDispatch() *Dispatcher {
-	eventDispatch := new(Dispatcher)
-	eventDispatch.listeners = make(map[string][]Listener)
-	return eventDispatch
-}
+func UseEventDispatch() *Dispatcher { _ = "STUB: not implemented"; return nil }
 
 // RegisterListener 是为某些key注释Listener的方法
 func (d *Dispatcher) RegisterListener(listenerObject Listener, keys ...string) error {
-	log.Infof("start add  key %v add listener", keys)
-	if listenerObject == nil {
-		return ErrNilListener
-	}
-
-	for _, key := range keys {
-		if invalidKey(key) {
-			return fmt.Errorf(fmtInvalidKey, key)
-		}
-
-		listenerList, ok := d.listeners[key]
-		if !ok {
-			d.listeners[key] = make([]Listener, 0)
-		}
-
-		for _, listener := range listenerList {
-			if listener == listenerObject {
-				log.Infof("key %s had listener", key)
-				return nil
-			}
-		}
-		// append new listener
-		listenerList = append(listenerList, listenerObject)
-		d.listeners[key] = listenerList
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func invalidKey(key string) bool {
-	_, err := regexp.Compile(key)
-	return err != nil
-}
+// append new listener
+
+func invalidKey(key string) bool { _ = "STUB: not implemented"; return false }
 
 // UnRegisterListener 用于为某些key注释Listener
 func (d *Dispatcher) UnRegisterListener(listenerObj Listener, keys ...string) error {
-	if listenerObj == nil {
-		return ErrNilListener
-	}
-
-	for _, key := range keys {
-		listenerList, ok := d.listeners[key]
-		if !ok {
-			continue
-		}
-
-		newListenerList := make([]Listener, 0)
-		// remove listener
-		for _, listener := range listenerList {
-			if listener == listenerObj {
-				continue
-			}
-			newListenerList = append(newListenerList, listener)
-		}
-
-		// assign latest listener list
-		d.listeners[key] = newListenerList
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
+// remove listener
+
+// assign latest listener list
+
 // OnChange 实现Apollo的ChangeEvent处理
-func (d *Dispatcher) OnChange(changeEvent *ChangeEvent) {
-	if changeEvent == nil {
-		return
-	}
-	log.Logger.Infof("get change event for namespace %s", changeEvent.Namespace)
-	for key, event := range changeEvent.Changes {
-		d.dispatchEvent(key, event)
-	}
-}
+func (d *Dispatcher) OnChange(changeEvent *ChangeEvent) { _ = "STUB: not implemented"; return }
 
-func (d *Dispatcher) OnNewestChange(event *FullChangeEvent) {
-
-}
+func (d *Dispatcher) OnNewestChange(event *FullChangeEvent) { _ = "STUB: not implemented"; return }
 
 func (d *Dispatcher) dispatchEvent(eventKey string, event *ConfigChange) {
-	for regKey, listenerList := range d.listeners {
-		matched, err := regexp.MatchString(regKey, eventKey)
-		if err != nil {
-			log.Logger.Errorf("regular expression for key %s, error: %v", eventKey, err)
-			continue
-		}
-		if matched {
-			for _, listener := range listenerList {
-				log.Logger.Infof("event generated for %s key %s", regKey, eventKey)
-				go listener.Event(convertToEvent(eventKey, event))
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
-func convertToEvent(key string, event *ConfigChange) *Event {
-	e := &Event{
-		EventType: event.ChangeType,
-		Key:       key,
-	}
-	switch event.ChangeType {
-	case ADDED:
-		e.Value = event.NewValue
-	case MODIFIED:
-		e.Value = event.NewValue
-	case DELETED:
-		e.Value = event.OldValue
-	}
-	return e
-}
+func convertToEvent(key string, event *ConfigChange) *Event { _ = "STUB: not implemented"; return nil }

@@ -18,8 +18,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/apolloconfig/agollo/v5/component/log"
-	"github.com/apolloconfig/agollo/v5/component/remote"
 	"github.com/apolloconfig/agollo/v5/env/config"
 	"github.com/apolloconfig/agollo/v5/storage"
 )
@@ -38,52 +36,16 @@ type ConfigComponent struct {
 }
 
 func NewConfigComponent(appConfigFunc func() config.AppConfig, cache *storage.Cache) *ConfigComponent {
-	return &ConfigComponent{
-		appConfigFunc: appConfigFunc,
-		cache:         cache,
-		stopCh:        make(chan struct{}),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Start 启动配置组件定时器
-func (c *ConfigComponent) Start() {
-	stopCh := c.ensureStopCh()
-	t2 := time.NewTimer(longPollInterval)
-	defer t2.Stop()
-	instance := remote.CreateAsyncApolloConfig()
-	log.Debug("ConfigComponent started")
-	//long poll for sync
-	for {
-		select {
-		case <-t2.C:
-			configs := instance.Sync(c.appConfigFunc)
-			for _, apolloConfig := range configs {
-				c.cache.UpdateApolloConfig(apolloConfig, c.appConfigFunc)
-			}
-			t2.Reset(longPollInterval)
-		case <-stopCh:
-			log.Debug("ConfigComponent stopped")
-			return
-		}
-	}
-}
+func (c *ConfigComponent) Start() { _ = "STUB: not implemented"; return }
+
+//long poll for sync
 
 // Stop 停止配置组件定时器
-func (c *ConfigComponent) Stop() {
-	c.stopOnce.Do(func() {
-		c.stopMu.Lock()
-		defer c.stopMu.Unlock()
-		if c.stopCh != nil {
-			close(c.stopCh)
-		}
-	})
-}
+func (c *ConfigComponent) Stop() { _ = "STUB: not implemented"; return }
 
-func (c *ConfigComponent) ensureStopCh() chan struct{} {
-	c.stopMu.Lock()
-	defer c.stopMu.Unlock()
-	if c.stopCh == nil {
-		c.stopCh = make(chan struct{})
-	}
-	return c.stopCh
-}
+func (c *ConfigComponent) ensureStopCh() chan struct{} { _ = "STUB: not implemented"; return nil }

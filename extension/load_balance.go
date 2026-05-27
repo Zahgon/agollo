@@ -19,11 +19,10 @@ import "github.com/apolloconfig/agollo/v5/cluster"
 var defaultLoadBalance cluster.LoadBalance
 
 // SetLoadBalance 设置负载均衡器
-func SetLoadBalance(loadBalance cluster.LoadBalance) {
-	defaultLoadBalance = loadBalance
-}
+func SetLoadBalance(loadBalance cluster.LoadBalance) { _ = "STUB: not implemented"; return }
 
 // GetLoadBalance 获取负载均衡器
 func GetLoadBalance() cluster.LoadBalance {
-	return defaultLoadBalance
+	_ = "STUB: not implemented"
+	return *new(cluster.LoadBalance)
 }

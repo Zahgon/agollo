@@ -15,13 +15,8 @@
 package json
 
 import (
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"os"
 	"sync"
 
-	"github.com/apolloconfig/agollo/v5/component/log"
 	"github.com/apolloconfig/agollo/v5/env/config"
 	jsonConfig "github.com/apolloconfig/agollo/v5/env/config/json"
 )
@@ -49,63 +44,24 @@ type FileHandler struct {
 
 // WriteConfigFile write config to file
 func (fileHandler *FileHandler) createDir(configPath string) error {
-	if configPath == "" {
-		return nil
-	}
-
-	configFileDirMapLock.Lock()
-	defer configFileDirMapLock.Unlock()
-	if !configFileDirMap[configPath] {
-		err := os.MkdirAll(configPath, os.ModePerm)
-		if err != nil && !os.IsExist(err) {
-			log.Errorf("Create backup dir:%s fail, error:%v", configPath, err)
-			return err
-		}
-		configFileDirMap[configPath] = true
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // WriteConfigFile write config to file
 func (fileHandler *FileHandler) WriteConfigFile(config *config.ApolloConfig, configPath string) error {
-	err := fileHandler.createDir(configPath)
-	if err != nil {
-		return err
-	}
-	return jsonFileConfig.Write(config, fileHandler.GetConfigFile(configPath, config.AppID, config.NamespaceName))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetConfigFile get real config file
 func (fileHandler *FileHandler) GetConfigFile(configDir string, appID string, namespace string) string {
-	key := fmt.Sprintf("%s-%s", appID, namespace)
-	configFileMapLock.Lock()
-	defer configFileMapLock.Unlock()
-	fullPath := configFileMap[key]
-	if fullPath == "" {
-		filePath := fmt.Sprintf("%s%s", key, Suffix)
-		if configDir != "" {
-			configFileMap[namespace] = fmt.Sprintf("%s/%s", configDir, filePath)
-		} else {
-			configFileMap[namespace] = filePath
-		}
-	}
-	return configFileMap[namespace]
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // LoadConfigFile load config from file
 func (fileHandler *FileHandler) LoadConfigFile(configDir string, appID string, namespace string) (*config.ApolloConfig, error) {
-	configFilePath := fileHandler.GetConfigFile(configDir, appID, namespace)
-	log.Infof("load config file from: %s", configFilePath)
-	c, e := jsonFileConfig.Load(configFilePath, func(b []byte) (interface{}, error) {
-		config := &config.ApolloConfig{}
-		e := json.NewDecoder(bytes.NewBuffer(b)).Decode(config)
-		return config, e
-	})
-
-	if c == nil || e != nil {
-		log.Errorf("loadConfigFile fail, error:%v", e)
-		return nil, e
-	}
-
-	return c.(*config.ApolloConfig), e
+	_ = "STUB: not implemented"
+	return nil, nil
 }

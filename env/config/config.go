@@ -15,13 +15,7 @@
 package config
 
 import (
-	"encoding/json"
-	"fmt"
-	"net/url"
-	"strings"
 	"sync"
-
-	"github.com/apolloconfig/agollo/v5/utils"
 )
 
 var (
@@ -64,32 +58,16 @@ type ServerInfo struct {
 // GetIsBackupConfig whether backup config after fetch config from apollo
 // false : no
 // true : yes (default)
-func (a *AppConfig) GetIsBackupConfig() bool {
-	return a.IsBackupConfig
-}
+func (a *AppConfig) GetIsBackupConfig() bool { _ = "STUB: not implemented"; return false }
 
 // GetBackupConfigPath GetBackupConfigPath
-func (a *AppConfig) GetBackupConfigPath() string {
-	return a.BackupConfigPath
-}
+func (a *AppConfig) GetBackupConfigPath() string { _ = "STUB: not implemented"; return "" }
 
 // GetHost GetHost
-func (a *AppConfig) GetHost() string {
-	u, err := url.Parse(a.IP)
-	if err != nil {
-		return a.IP
-	}
-	if !strings.HasSuffix(u.Path, "/") {
-		return u.String() + "/"
-	}
-	return u.String()
-}
+func (a *AppConfig) GetHost() string { _ = "STUB: not implemented"; return "" }
 
 // Init 初始化notificationsMap
-func (a *AppConfig) Init() {
-	a.currentConnApolloConfig = CreateCurrentApolloConfig()
-	a.initAllNotifications(nil)
-}
+func (a *AppConfig) Init() { _ = "STUB: not implemented"; return }
 
 // Notification 用于保存 apollo Notification 信息
 type Notification struct {
@@ -99,46 +77,32 @@ type Notification struct {
 
 // InitAllNotifications 初始化notificationsMap
 func (a *AppConfig) initAllNotifications(callback func(namespace string)) {
-	ns := SplitNamespaces(a.NamespaceName, callback)
-	a.notificationsMap = &notificationsMap{
-		notifications: ns,
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // SplitNamespaces 根据namespace字符串分割后，并执行callback函数
 func SplitNamespaces(namespacesStr string, callback func(namespace string)) sync.Map {
-	namespaces := sync.Map{}
-	split := strings.Split(namespacesStr, Comma)
-	for _, namespace := range split {
-		if callback != nil {
-			callback(namespace)
-		}
-		namespaces.Store(namespace, defaultNotificationID)
-	}
-	return namespaces
+	_ = "STUB: not implemented"
+	return *new(sync.Map)
 }
 
 // GetNotificationsMap 获取notificationsMap
-func (a *AppConfig) GetNotificationsMap() *notificationsMap {
-	return a.notificationsMap
-}
+func (a *AppConfig) GetNotificationsMap() *notificationsMap { _ = "STUB: not implemented"; return nil }
 
 // GetServicesConfigURL 获取服务器列表url
-func (a *AppConfig) GetServicesConfigURL() string {
-	return fmt.Sprintf("%sservices/config?appId=%s&ip=%s",
-		a.GetHost(),
-		url.QueryEscape(a.AppID),
-		utils.GetInternal())
-}
+func (a *AppConfig) GetServicesConfigURL() string { _ = "STUB: not implemented"; return "" }
 
 // SetCurrentApolloConfig nolint
 func (a *AppConfig) SetCurrentApolloConfig(apolloConfig *ApolloConnConfig) {
-	a.currentConnApolloConfig.Set(apolloConfig.NamespaceName, apolloConfig)
+	_ = "STUB: not implemented"
+	return
 }
 
 // GetCurrentApolloConfig nolint
 func (a *AppConfig) GetCurrentApolloConfig() *CurrentApolloConfig {
-	return a.currentConnApolloConfig
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // map[string]int64
@@ -147,79 +111,31 @@ type notificationsMap struct {
 }
 
 func (n *notificationsMap) UpdateAllNotifications(remoteConfigs []*Notification) {
-	for _, remoteConfig := range remoteConfigs {
-		if remoteConfig.NamespaceName == "" {
-			continue
-		}
-		if n.GetNotify(remoteConfig.NamespaceName) == 0 {
-			continue
-		}
-
-		n.setNotify(remoteConfig.NamespaceName, remoteConfig.NotificationID)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // UpdateNotify update namespace's notification ID
 func (n *notificationsMap) UpdateNotify(namespaceName string, notificationID int64) {
-	if namespaceName != "" {
-		n.setNotify(namespaceName, notificationID)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func (n *notificationsMap) setNotify(namespaceName string, notificationID int64) {
-	n.notifications.Store(namespaceName, notificationID)
+	_ = "STUB: not implemented"
+	return
 }
 
-func (n *notificationsMap) GetNotify(namespace string) int64 {
-	value, ok := n.notifications.Load(namespace)
-	if !ok || value == nil {
-		return 0
-	}
-	return value.(int64)
-}
+func (n *notificationsMap) GetNotify(namespace string) int64 { _ = "STUB: not implemented"; return 0 }
 
-func (n *notificationsMap) GetNotifyLen() int {
-	s := n.notifications
-	l := 0
-	s.Range(func(k, v interface{}) bool {
-		l++
-		return true
-	})
-	return l
-}
+func (n *notificationsMap) GetNotifyLen() int { _ = "STUB: not implemented"; return 0 }
 
 func (n *notificationsMap) GetNotifications() sync.Map {
-	return n.notifications
+	_ = "STUB: not implemented"
+	return *new(sync.Map)
 }
 
 func (n *notificationsMap) GetNotifies(namespace string) string {
-	notificationArr := make([]*Notification, 0)
-	if namespace == "" {
-		n.notifications.Range(func(key, value interface{}) bool {
-			namespaceName := key.(string)
-			notificationID := value.(int64)
-			notificationArr = append(notificationArr,
-				&Notification{
-					NamespaceName:  namespaceName,
-					NotificationID: notificationID,
-				})
-			return true
-		})
-	} else {
-		notify, _ := n.notifications.LoadOrStore(namespace, defaultNotificationID)
-
-		notificationArr = append(notificationArr,
-			&Notification{
-				NamespaceName:  namespace,
-				NotificationID: notify.(int64),
-			})
-	}
-
-	j, err := json.Marshal(notificationArr)
-
-	if err != nil {
-		return ""
-	}
-
-	return string(j)
+	_ = "STUB: not implemented"
+	return ""
 }

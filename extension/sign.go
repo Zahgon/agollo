@@ -21,11 +21,7 @@ import (
 var authSign auth.HTTPAuth
 
 // SetHTTPAuth 设置HttpAuth
-func SetHTTPAuth(httpAuth auth.HTTPAuth) {
-	authSign = httpAuth
-}
+func SetHTTPAuth(httpAuth auth.HTTPAuth) { _ = "STUB: not implemented"; return }
 
 // GetHTTPAuth 获取HttpAuth
-func GetHTTPAuth() auth.HTTPAuth {
-	return authSign
-}
+func GetHTTPAuth() auth.HTTPAuth { _ = "STUB: not implemented"; return *new(auth.HTTPAuth) }

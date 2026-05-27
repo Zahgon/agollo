@@ -14,8 +14,6 @@
 
 package component
 
-import "github.com/apolloconfig/agollo/v5/component/log"
-
 type Stoppable interface {
 	Stop()
 }
@@ -26,11 +24,4 @@ type AbsComponent interface {
 }
 
 // StartRefreshConfig 开始定时服务
-func StartRefreshConfig(component AbsComponent) {
-	defer func() {
-		if err := recover(); err != nil {
-			log.Errorf("StartRefreshConfig component start failed, recover panic: %v", err)
-		}
-	}()
-	component.Start()
-}
+func StartRefreshConfig(component AbsComponent) { _ = "STUB: not implemented"; return }
